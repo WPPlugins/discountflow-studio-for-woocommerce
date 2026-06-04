@@ -1,0 +1,63 @@
+/* Admin Styles for DiscountFlow Studio for WooCommerce */
+
+.wcsd-section {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.wcsd-section h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #c3c4c7;
+}
+
+.wcsd-section h3 {
+    margin-top: 20px;
+}
+
+.wcsd-rule-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+    padding: 10px;
+    background: #f0f0f1;
+    border-radius: 4px;
+}
+
+.wcsd-rule-row label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.wcsd-rule-row input {
+    width: 80px;
+}
+
+#wcsd-add-rule {
+    margin-top: 10px;
+}
+
+#wcsd-quantity-rules {
+    margin-bottom: 15px;
+}
+
+/* Product Meta Box Styles */
+#wcsd_product_discount p {
+    margin-bottom: 15px;
+}
+
+#wcsd_product_discount label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+#wcsd_product_discount input[type="number"],
+#wcsd_product_discount select {
+    width: 100%;
+}
