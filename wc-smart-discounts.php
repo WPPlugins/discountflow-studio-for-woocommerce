@@ -1,13 +1,14 @@
 <?php
 /**
  * Plugin Name: DiscountFlow Studio for WooCommerce
- * Description: Advanced WooCommerce discount management.
- * Version: 1.0.0
+ * Description: Smart discount management for WooCommerce — global discounts, product-specific rules, quantity-based tiered pricing, coupon codes, and promotional banners. No coding required.
+ * Version: 1.0.1
  * Author: Prokash Sarker
  * Author URI: https://profiles.wordpress.org/prokashsarker2026/
  * Text Domain: discountflow-studio-for-woocommerce
  * Domain Path: /languages
  * Requires at least: 6.0
+ * Tested up to: 7.0.2
  * Requires PHP: 8.0
  * Requires Plugins: woocommerce
  * License: GPL v2 or later
@@ -19,7 +20,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('WCSD_VERSION', '1.0.0');
+define('WCSD_VERSION', '1.0.1');
 define('WCSD_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('WCSD_PLUGIN_URL', plugin_dir_url(__FILE__));
 
@@ -49,7 +50,7 @@ function wcsd_activate() {
         'global_discount_value' => 0,
         'quantity_discount_enabled' => false,
         'coupon_code_enabled' => true,
-        'coupon_code' => 'NEWTYRES',
+        'coupon_code' => 'SAVE20',
         'coupon_discount_type' => 'percentage',
         'coupon_discount_amount' => 10,
         'promo_text_prefix' => 'Online exclusive. Use Code:',
@@ -69,6 +70,13 @@ function wcsd_deactivate() {
 // Initialize plugin
 add_action('plugins_loaded', 'wcsd_init');
 function wcsd_init() {
+    // Load plugin text domain for translations
+    load_plugin_textdomain(
+        'discountflow-studio-for-woocommerce',
+        false,
+        dirname(plugin_basename(__FILE__)) . '/languages'
+    );
+
     if (!wcsd_check_woocommerce()) {
         return;
     }

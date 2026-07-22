@@ -29,6 +29,18 @@ class WCSD_Admin {
         
         wp_enqueue_style('wcsd-admin-css', WCSD_PLUGIN_URL . 'css/admin.css', array(), WCSD_VERSION);
         wp_enqueue_script('wcsd-admin-js', WCSD_PLUGIN_URL . 'js/admin.js', array('jquery'), WCSD_VERSION, true);
+        
+        // Pass translatable strings to JavaScript
+        wp_localize_script('wcsd-admin-js', 'wcsd_i18n', array(
+            'min_qty'          => esc_html__('Min Qty:', 'discountflow-studio-for-woocommerce'),
+            'max_qty'          => esc_html__('Max Qty:', 'discountflow-studio-for-woocommerce'),
+            'discount_pct'     => esc_html__('Discount %:', 'discountflow-studio-for-woocommerce'),
+            'label_optional'   => esc_html__('Label (optional):', 'discountflow-studio-for-woocommerce'),
+            'label_placeholder'=> esc_html__('e.g. 2 or 3 products', 'discountflow-studio-for-woocommerce'),
+            'remove'           => esc_html__('Remove', 'discountflow-studio-for-woocommerce'),
+            'min_one_rule'     => esc_html__('You must have at least one discount rule.', 'discountflow-studio-for-woocommerce'),
+            'unlimited'        => esc_html__('0 = unlimited', 'discountflow-studio-for-woocommerce'),
+        ));
     }
     
     public function register_settings() {
@@ -47,8 +59,7 @@ class WCSD_Admin {
         $sanitized['quantity_discount_enabled'] = isset($input['quantity_discount_enabled']) ? true : false;
         $sanitized['use_custom_rules'] = isset($input['use_custom_rules']) && $input['use_custom_rules'] === 'yes';
         
-        // Coupon Code
-        $sanitized['coupon_code'] = sanitize_text_field($input['coupon_code'] ?? 'NEWTYRES');
+        $sanitized['coupon_code'] = sanitize_text_field($input['coupon_code'] ?? 'SAVE20');
         $sanitized['coupon_code_enabled'] = isset($input['coupon_code_enabled']) ? true : false;
         $sanitized['coupon_discount_type'] = in_array($input['coupon_discount_type'] ?? 'percentage', array('percentage', 'fixed'), true) ? $input['coupon_discount_type'] : 'percentage';
         $sanitized['coupon_discount_amount'] = floatval($input['coupon_discount_amount'] ?? 0);
@@ -65,8 +76,8 @@ class WCSD_Admin {
             // Use predefined rules: 10% for 2-3, 15% for 4+
             $sanitized['use_predefined_rules'] = true;
             $sanitized['quantity_discount_rules'] = array(
-                array('min_qty' => 2, 'max_qty' => 3, 'discount' => 10, 'label' => '2 or 3 types'),
-                array('min_qty' => 4, 'max_qty' => 0, 'discount' => 15, 'label' => '4 types'),
+                array('min_qty' => 2, 'max_qty' => 3, 'discount' => 10, 'label' => '2 or 3 products'),
+                array('min_qty' => 4, 'max_qty' => 0, 'discount' => 15, 'label' => '4 or more products'),
             );
         } else {
             $sanitized['use_predefined_rules'] = false;
@@ -132,7 +143,7 @@ class WCSD_Admin {
                 <!-- Coupon Code Section -->
                 <div class="wcsd-section">
                     <h2><?php echo esc_html__('3. Coupon Code Settings', 'discountflow-studio-for-woocommerce'); ?></h2>
-                    <p class="description"><?php echo esc_html__('Configure the promo code displayed on product pages. Example: Online exclusive. Use Code: NEWTYRES in basket', 'discountflow-studio-for-woocommerce'); ?></p>
+                    <p class="description"><?php echo esc_html__('Configure the promo code displayed on product pages. Example: Online exclusive. Use Code: SAVE20 in basket', 'discountflow-studio-for-woocommerce'); ?></p>
                     
                     <table class="form-table">
                         <tr>
@@ -147,7 +158,7 @@ class WCSD_Admin {
                         <tr>
                             <th scope="row"><?php echo esc_html__('Coupon Code', 'discountflow-studio-for-woocommerce'); ?></th>
                             <td>
-                                <input type="text" name="wcsd_settings[coupon_code]" value="<?php echo esc_attr($settings['coupon_code'] ?? 'NEWTYRES'); ?>" class="regular-text" style="text-transform: uppercase;">
+                                <input type="text" name="wcsd_settings[coupon_code]" value="<?php echo esc_attr($settings['coupon_code'] ?? 'SAVE20'); ?>" class="regular-text" style="text-transform: uppercase;">
                                 <p class="description"><?php echo esc_html__('Enter the coupon code customers should use at checkout.', 'discountflow-studio-for-woocommerce'); ?></p>
                             </td>
                         </tr>
@@ -204,12 +215,12 @@ class WCSD_Admin {
                             <th scope="row"><?php echo esc_html__('Use Predefined Rules', 'discountflow-studio-for-woocommerce'); ?></th>
                             <td>
                                 <label>
-                                    <input type="checkbox" name="wcsd_settings[use_predefined_rules]" value="yes" <?php checked($settings['use_predefined_rules'] ?? false); ?> id="wcsd-predefined-rules-toggle">
-                                    <?php echo esc_html__('Use default tyre discount rules (10% off 2-3 tyres, 15% off 4+ tyres)', 'discountflow-studio-for-woocommerce'); ?>
+                                    <input type="checkbox" id="wcsd-predefined-rules-toggle" name="wcsd_settings[use_predefined_rules]" value="yes" <?php checked($settings['use_predefined_rules'] ?? false); ?>>
+                                    <?php echo esc_html__('Use default tiered discount rules (10% off 2–3 products, 15% off 4+ products)', 'discountflow-studio-for-woocommerce'); ?>
                                 </label>
                                 <p class="description" id="wcsd-predefined-desc" style="<?php echo ($settings['use_predefined_rules'] ?? false) ? '' : 'display:none;'; ?>">
-                                    <strong>10% off</strong> 2 or 3 tyres<br>
-                                    <strong>15% off</strong> 4 tyres
+                                    <strong>10% off</strong> 2 or 3 products<br>
+                                    <strong>15% off</strong> 4 or more products
                                 </p>
                             </td>
                         </tr>
@@ -217,7 +228,7 @@ class WCSD_Admin {
                             <th scope="row"><?php echo esc_html__('Enable Custom Discount Rules', 'discountflow-studio-for-woocommerce'); ?></th>
                             <td>
                                 <label>
-                                    <input type="checkbox" name="wcsd_settings[use_custom_rules]" value="yes" <?php checked($settings['use_custom_rules'] ?? true); ?> id="wcsd-custom-rules-toggle">
+                                    <input type="checkbox" id="wcsd-custom-rules-toggle" name="wcsd_settings[use_custom_rules]" value="yes" <?php checked($settings['use_custom_rules'] ?? true); ?>>
                                     <?php echo esc_html__('Enable custom quantity discount rules', 'discountflow-studio-for-woocommerce'); ?>
                                 </label>
                             </td>
@@ -230,7 +241,7 @@ class WCSD_Admin {
                             <?php
                             $rules = $settings['quantity_discount_rules'] ?? array();
                             if (empty($rules)) {
-                                $rules = array(array('min_qty' => 2, 'max_qty' => 3, 'discount' => 10, 'label' => '2 or 3 tyres'));
+                                $rules = array(array('min_qty' => 2, 'max_qty' => 3, 'discount' => 10, 'label' => '2 or 3 products'));
                             }
                             foreach ($rules as $index => $rule) :
                             ?>
@@ -247,9 +258,9 @@ class WCSD_Admin {
                                     <?php echo esc_html__('Discount %:', 'discountflow-studio-for-woocommerce'); ?>
                                     <input type="number" step="0.01" name="wcsd_settings[quantity_rules][<?php echo esc_attr($index); ?>][discount]" value="<?php echo esc_attr($rule['discount']); ?>" class="small-text">
                                 </label>
-                                <label>
-                                    <?php echo esc_html__('Label:', 'discountflow-studio-for-woocommerce'); ?>
-                                    <input type="text" name="wcsd_settings[quantity_rules][<?php echo esc_attr($index); ?>][label]" value="<?php echo esc_attr($rule['label'] ?? ''); ?>" class="regular-text" placeholder="e.g. 2 or 3 tyres">
+                                 <label>
+                                    <?php echo esc_html__('Label (optional):', 'discountflow-studio-for-woocommerce'); ?>
+                                    <input type="text" name="wcsd_settings[quantity_rules][<?php echo esc_attr($index); ?>][label]" value="<?php echo esc_attr($rule['label'] ?? ''); ?>" class="regular-text" placeholder="<?php esc_attr_e('e.g. 2 or 3 products', 'discountflow-studio-for-woocommerce'); ?>">
                                 </label>
                                 <button type="button" class="button wcsd-remove-rule"><?php echo esc_html__('Remove', 'discountflow-studio-for-woocommerce'); ?></button>
                             </div>
@@ -278,14 +289,15 @@ class WCSD_Admin {
         
         // Check if coupon already exists
         $existing_coupon = get_posts(array(
-            'post_type' => 'shop_coupon',
+            'post_type'      => 'shop_coupon',
             'posts_per_page' => 1,
-            'title' => $coupon_code,
-            'post_status' => 'publish'
+            'title'          => $coupon_code,
+            'post_status'    => 'publish',
+            'fields'         => 'ids',
         ));
         
         if (!empty($existing_coupon)) {
-            $coupon_id = $existing_coupon[0]->ID;
+            $coupon_id = $existing_coupon[0];
         } else {
             // Create new coupon
             $coupon = new WC_Coupon();
@@ -320,13 +332,6 @@ class WCSD_Admin {
             $coupon->set_free_shipping(false);
             $coupon->set_individual_use(false);
             $coupon->set_exclude_sale_items(false);
-            
-            // Set minimum amount based on rules
-            if (!empty($rules)) {
-                $min_qty = min(array_column($rules, 'min_qty'));
-                // Note: WooCommerce coupons don't have direct quantity-based rules
-                // This is handled by our custom discount logic
-            }
             
             // Set usage limits
             $coupon->set_usage_limit(0); // Unlimited usage

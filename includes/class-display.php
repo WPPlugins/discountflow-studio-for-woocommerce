@@ -110,12 +110,12 @@ class WCSD_Display {
      * Get quantity text based on min quantity
      */
     private function get_quantity_text($min_qty) {
-        // Customize these based on your needs
+        // Quantity label lookup table
         $qty_texts = array(
             2 => '2 or 3 products',
             3 => '2 or 3 products',
-            4 => '4 products',
-            5 => '5+ products',
+            4 => '4 or more products',
+            5 => '5 or more products',
         );
         
         if (isset($qty_texts[$min_qty])) {
@@ -209,7 +209,7 @@ class WCSD_Display {
         }
         
         $coupon_enabled = $settings['coupon_code_enabled'] ?? true;
-        $coupon_code = $settings['coupon_code'] ?? 'NEWTYRES';
+        $coupon_code = $settings['coupon_code'] ?? 'SAVE20';
         $promo_prefix = $settings['promo_text_prefix'] ?? 'Online exclusive. Use Code:';
         $promo_suffix = $settings['promo_text_suffix'] ?? 'in basket';
         ?>

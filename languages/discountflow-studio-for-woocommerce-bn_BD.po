@@ -1,0 +1,207 @@
+# DiscountFlow Studio for WooCommerce - Bengali (Bangladesh) Translation
+# Copyright (C) 2026 Prokash Sarker
+# This file is distributed under the GPL v2 or later.
+# Translator: Prokash Sarker
+msgid ""
+msgstr ""
+"Project-Id-Version: DiscountFlow Studio for WooCommerce 1.0.1\n"
+"Report-Msgid-Bugs-To: https://profiles.wordpress.org/prokashsarker2026/\n"
+"PO-Revision-Date: 2026-07-22 00:00+0000\n"
+"Last-Translator: Prokash Sarker <prokashsarker2026@example.com>\n"
+"Language-Team: Bengali (Bangladesh)\n"
+"Language: bn_BD\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Manually curated\n"
+"X-Domain: discountflow-studio-for-woocommerce\n"
+
+#: wc-smart-discounts.php:30
+#: wc-smart-discounts.php:43
+msgid "DiscountFlow Studio for WooCommerce requires WooCommerce to be installed and active."
+msgstr "DiscountFlow Studio for WooCommerce চালাতে WooCommerce ইনস্টল ও সক্রিয় থাকা আবশ্যক।"
+
+#: includes/class-admin.php:17
+#: includes/class-admin.php:18
+msgid "Discount Settings"
+msgstr "ছাড়ের সেটিংস"
+
+#: includes/class-admin.php:98
+msgid "1. Global Discount (All Products)"
+msgstr "১. সার্বিক ছাড় (সকল পণ্য)"
+
+#: includes/class-admin.php:101
+msgid "Enable Global Discount"
+msgstr "সার্বিক ছাড় সক্রিয় করুন"
+
+#: includes/class-admin.php:105
+msgid "Enable discount for all products"
+msgstr "সকল পণ্যে ছাড় প্রয়োগ করুন"
+
+#: includes/class-admin.php:110
+msgid "Discount Type"
+msgstr "ছাড়ের ধরন"
+
+#: includes/class-admin.php:113
+msgid "Percentage (%)"
+msgstr "শতাংশ (%)"
+
+#: includes/class-admin.php:114
+msgid "Fixed Amount"
+msgstr "নির্দিষ্ট পরিমাণ"
+
+#: includes/class-admin.php:119
+msgid "Discount Value"
+msgstr "ছাড়ের মান"
+
+#: includes/class-admin.php:129
+msgid "3. Coupon Code Settings"
+msgstr "৩. কুপন কোড সেটিংস"
+
+#: includes/class-admin.php:130
+msgid "Configure the promo code displayed on product pages. Example: Online exclusive. Use Code: SAVE20 in basket"
+msgstr "পণ্য পৃষ্ঠায় প্রদর্শিত প্রোমো কোড কনফিগার করুন। উদাহরণ: অনলাইন এক্সক্লুসিভ। কোড ব্যবহার করুন: SAVE20 কার্টে"
+
+#: includes/class-admin.php:134
+msgid "Enable Coupon Code Display"
+msgstr "কুপন কোড প্রদর্শন সক্রিয় করুন"
+
+#: includes/class-admin.php:138
+msgid "Show coupon code in promotional banner"
+msgstr "প্রোমো ব্যানারে কুপন কোড দেখান"
+
+#: includes/class-admin.php:143
+msgid "Coupon Code"
+msgstr "কুপন কোড"
+
+#: includes/class-admin.php:146
+msgid "Enter the coupon code customers should use at checkout."
+msgstr "চেকআউটে ব্যবহারের জন্য কুপন কোড লিখুন।"
+
+#: includes/class-admin.php:165
+msgid "Discount Amount"
+msgstr "ছাড়ের পরিমাণ"
+
+#: includes/class-admin.php:172
+msgid "Promo Text"
+msgstr "প্রোমো টেক্সট"
+
+#: includes/class-admin.php:175
+msgid "Text before the coupon code. Example: \"Online exclusive. Use Code:\""
+msgstr "কুপন কোডের আগের টেক্সট। উদাহরণ: \"অনলাইন এক্সক্লুসিভ। কোড ব্যবহার করুন:\""
+
+#: includes/class-admin.php:179
+msgid "Promo Text Suffix"
+msgstr "প্রোমো টেক্সট সাফিক্স"
+
+#: includes/class-admin.php:182
+msgid "Text after the coupon code. Example: \"in basket\""
+msgstr "কুপন কোডের পরের টেক্সট। উদাহরণ: \"কার্টে\""
+
+#: includes/class-admin.php:190
+msgid "4. Quantity Based Discount"
+msgstr "৪. পরিমাণ ভিত্তিক ছাড়"
+
+#: includes/class-admin.php:191
+msgid "Set discounts based on number of products in cart."
+msgstr "কার্টে পণ্যের সংখ্যার উপর ভিত্তি করে ছাড় নির্ধারণ করুন।"
+
+#: includes/class-admin.php:195
+msgid "Enable Quantity Discount"
+msgstr "পরিমাণ ছাড় সক্রিয় করুন"
+
+#: includes/class-admin.php:199
+msgid "Enable quantity based discount"
+msgstr "পরিমাণ ভিত্তিক ছাড় সক্রিয় করুন"
+
+#: includes/class-admin.php:204
+msgid "Use Predefined Rules"
+msgstr "পূর্বনির্ধারিত নিয়ম ব্যবহার করুন"
+
+#: includes/class-admin.php:208
+msgid "Use default tiered discount rules (10% off 2\u20133 products, 15% off 4+ products)"
+msgstr "ডিফল্ট স্তরভিত্তিক ছাড়ের নিয়ম ব্যবহার করুন (২-৩টি পণ্যে ১০% ছাড়, ৪+ পণ্যে ১৫% ছাড়)"
+
+#: includes/class-admin.php:217
+msgid "Enable Custom Discount Rules"
+msgstr "কাস্টম ছাড়ের নিয়ম সক্রিয় করুন"
+
+#: includes/class-admin.php:221
+msgid "Enable custom quantity discount rules"
+msgstr "কাস্টম পরিমাণ ছাড়ের নিয়ম সক্রিয় করুন"
+
+#: includes/class-admin.php:228
+msgid "Custom Discount Rules"
+msgstr "কাস্টম ছাড়ের নিয়ম"
+
+#: includes/class-admin.php:239
+msgid "Min Qty:"
+msgstr "সর্বনিম্ন পরিমাণ:"
+
+#: includes/class-admin.php:243
+msgid "Max Qty:"
+msgstr "সর্বোচ্চ পরিমাণ:"
+
+#: includes/class-admin.php:247
+msgid "Discount %:"
+msgstr "ছাড় %:"
+
+#: includes/class-admin.php:251
+msgid "Label (optional):"
+msgstr "লেবেল (ঐচ্ছিক):"
+
+#: includes/class-admin.php:252
+msgid "e.g. 2 or 3 products"
+msgstr "যেমন: ২ বা ৩টি পণ্য"
+
+#: includes/class-admin.php:254
+msgid "Remove"
+msgstr "মুছুন"
+
+#: includes/class-admin.php:258
+msgid "Add Rule"
+msgstr "নিয়ম যোগ করুন"
+
+#: includes/class-admin.php:293
+msgid "Auto-generated by DiscountFlow Studio for WooCommerce plugin"
+msgstr "DiscountFlow Studio for WooCommerce প্লাগিন দ্বারা স্বয়ংক্রিয়ভাবে তৈরি"
+
+#: includes/class-discount-handler.php:194
+msgid "Quantity Discount"
+msgstr "পরিমাণ ছাড়"
+
+#: includes/class-display.php:71
+#. translators: %s: discount percentage
+msgid "<strong>%s%% off</strong> this product"
+msgstr "এই পণ্যে <strong>%s%% ছাড়</strong>"
+
+#: includes/class-display.php:111
+#. translators: %d: minimum quantity
+msgid "Buy %d+"
+msgstr "%d বা তার বেশি কিনুন"
+
+#: includes/class-display.php:172
+msgid "Use Code:"
+msgstr "কোড ব্যবহার করুন:"
+
+#: includes/class-display.php:228
+#. translators: %s: discount percentage
+msgid "Save %s%%"
+msgstr "%s%% সাশ্রয় করুন"
+
+#: includes/class-product-meta.php:16
+msgid "2. Specific Product Discount"
+msgstr "২. নির্দিষ্ট পণ্যের ছাড়"
+
+#: includes/class-product-meta.php:34
+msgid "Enable discount for this product"
+msgstr "এই পণ্যে ছাড় সক্রিয় করুন"
+
+#: includes/class-product-meta.php:38
+msgid "Discount Type:"
+msgstr "ছাড়ের ধরন:"
+
+#: includes/class-product-meta.php:45
+msgid "Discount Value:"
+msgstr "ছাড়ের মান:"
