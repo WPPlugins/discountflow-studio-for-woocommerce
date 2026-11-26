@@ -2,13 +2,13 @@
 /**
  * Plugin Name: DiscountFlow Studio for WooCommerce
  * Description: Smart discount management for WooCommerce — global discounts, product-specific rules, quantity-based tiered pricing, coupon codes, and promotional banners. No coding required.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: Prokash Sarker
  * Author URI: https://profiles.wordpress.org/prokashsarker2026/
  * Text Domain: discountflow-studio-for-woocommerce
  * Domain Path: /languages
  * Requires at least: 6.0
- * Tested up to: 7.0.2
+ * Tested up to: 7.2
  * Requires PHP: 8.0
  * Requires Plugins: woocommerce
  * License: GPL v2 or later
@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('WCSD_VERSION', '1.0.1');
+define('WCSD_VERSION', '1.0.2');
 define('WCSD_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('WCSD_PLUGIN_URL', plugin_dir_url(__FILE__));
 

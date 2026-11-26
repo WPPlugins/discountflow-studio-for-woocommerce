@@ -1,5 +1,5 @@
 /* global wcsd_i18n */
-jQuery(document).ready(function ($) {
+jQuery(function ($) {
 
   // Visibility controller for quantity rule sections
   function updateQuantityRulesVisibility() {

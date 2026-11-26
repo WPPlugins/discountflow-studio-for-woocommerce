@@ -2,9 +2,9 @@
 Contributors: prokashsarker2026
 Tags: woocommerce discounts, dynamic pricing, quantity discounts, coupon code, promotional banner
 Requires at least: 6.0
-Tested up to: 7.0.2
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,6 +128,10 @@ No. The plugin only loads its scripts and styles on WooCommerce pages (shop, pro
 
 == Changelog ==
 
+= 1.0.2 =
+* Confirmed WordPress 7.2 compatibility and updated "Tested up to" to 7.2
+* Updated admin JavaScript to use jQuery 4-compatible ready handler
+
 = 1.0.1 =
 * Improved SEO-friendly plugin description and readme content
 * Added multi-language support (10 languages including Bengali)
@@ -149,6 +153,9 @@ No. The plugin only loads its scripts and styles on WooCommerce pages (shop, pro
 * HPOS (High-Performance Order Storage) compatibility
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Adds WordPress 7.2 compatibility and jQuery 4 readiness improvements. No database changes — safe to upgrade.
 
 = 1.0.1 =
 This update improves plugin descriptions, fixes text issues, adds multi-language support, and enhances user-friendly labeling across the admin settings. No database changes — safe to upgrade.
